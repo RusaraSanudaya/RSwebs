@@ -1,0 +1,813 @@
+/* ==========================================================================
+   Accountant-ChatBot — shared stylesheet
+   Plain CSS3, no JavaScript. Used by every page.
+
+   Contents
+   1. Design tokens
+   2. Base and typography
+   3. Accessibility helpers
+   4. Layout helpers
+   5. Header and navigation
+   6. Buttons
+   7. Page sections (hero, page header, cards, steps, notices)
+   8. Footer
+   9. Larger screens
+   10. Join the Pilot: menu button and form
+   11. Common questions (Help and Contact)
+   ========================================================================== */
+
+/* 1. Design tokens --------------------------------------------------------- */
+:root {
+  /* Colours taken from the logo */
+  --navy: #0b2a5c;
+  --navy-deep: #071d42;
+  --orange: #ff7a00;
+  --orange-text: #a84300; /* darker orange, readable on white */
+  --orange-soft: #fff2e3;
+  --orange-on-navy: #ffb366;
+  --orange-brand: #fc7107; /* the word "ChatBot" everywhere */
+
+  --ink: #15233d;
+  --ink-soft: #44546f;
+  --white: #ffffff;
+  --surface: #f3f6fb;
+  --line: #d6dfed;
+
+  /* Type */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Noto Sans Sinhala", "Noto Sans Tamil", "Helvetica Neue", Arial, sans-serif;
+
+  /* Shape and depth */
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+  --shadow: 0 0.75rem 2rem -0.75rem rgba(11, 42, 92, 0.25);
+
+  /* Spacing */
+  --gutter: 1.25rem;
+  --section: 3.5rem;
+  --max-width: 70rem;
+}
+
+/* 2. Base and typography --------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--white);
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.75rem;
+  color: var(--navy);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--navy);
+  text-underline-offset: 0.2em;
+}
+
+strong {
+  color: var(--navy);
+}
+
+.lead {
+  font-size: clamp(1.2rem, 2.6vw, 1.4rem);
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+
+/* 3. Accessibility helpers ------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 0.35rem;
+}
+
+.site-footer :focus-visible,
+.cta-band :focus-visible,
+.skip-link:focus-visible {
+  outline-color: var(--orange-on-navy);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 4. Layout helpers -------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding: var(--section) 0;
+}
+
+.section--soft {
+  background: var(--surface);
+}
+
+.section-intro {
+  max-width: 44rem;
+  margin-bottom: 2rem;
+}
+
+.narrow {
+  max-width: 46rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* 5. Header and navigation ------------------------------------------------- */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.brand img {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.chatbot {
+  color: var(--orange-brand);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--surface);
+  text-decoration: underline;
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* 6. Buttons ---------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: var(--orange);
+  color: var(--navy-deep);
+  box-shadow: 0 0.5rem 1.25rem -0.5rem rgba(255, 122, 0, 0.7);
+}
+
+.btn--primary:hover {
+  background: #ff8f26;
+}
+
+.btn--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn--navy:hover {
+  background: var(--navy-deep);
+}
+
+.btn-note {
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* 7. Page sections ---------------------------------------------------------- */
+
+/* Home hero */
+.hero {
+  padding: 2.5rem 0 3.5rem;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--white) 100%);
+  border-bottom: 0.4rem solid var(--orange);
+}
+
+.hero .container {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero .lead {
+  margin-bottom: 1.75rem;
+}
+
+.poster {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.poster img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+
+/* Inner page header */
+.page-header {
+  padding: 2.75rem 0;
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: 0.4rem solid var(--orange);
+}
+
+.page-header h1 {
+  color: var(--white);
+}
+
+.page-header .eyebrow {
+  color: var(--orange-on-navy);
+}
+
+.page-header .lead {
+  max-width: 46rem;
+  color: var(--white);
+}
+
+/* Cards */
+.card {
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.25rem 1rem -0.5rem rgba(11, 42, 92, 0.18);
+}
+
+.card--accent {
+  border-top: 0.35rem solid var(--orange);
+}
+
+.card--muted {
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1rem;
+  border-radius: 0.9rem;
+  background: var(--orange-soft);
+  color: var(--navy);
+}
+
+.icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Numbered steps (How It Works) */
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.step {
+  counter-increment: step;
+  position: relative;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.25rem 1rem -0.5rem rgba(11, 42, 92, 0.18);
+}
+
+.step::before {
+  content: counter(step);
+  display: flex;
+  margin-bottom: 1rem;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.chips li {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Notices and call-outs */
+.notice {
+  padding: 1.5rem 1.5rem 1.5rem 1.9rem;
+  border-radius: var(--radius);
+  background: var(--orange-soft);
+  box-shadow: inset 0.4rem 0 0 var(--orange);
+}
+
+.notice h2,
+.notice h3 {
+  font-size: 1.3rem;
+}
+
+.notice--navy {
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: inset 0.4rem 0 0 var(--navy);
+}
+
+.plain-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.plain-list li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.plain-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.8em;
+  width: 0.9rem;
+  height: 0.2rem;
+  border-radius: 0.1rem;
+  background: var(--navy);
+}
+
+/* Pricing */
+.plan {
+  max-width: 34rem;
+  padding: 2rem;
+  border: 2px solid var(--navy);
+  border-top-width: 0.5rem;
+}
+
+.plan-price {
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.plan-price small {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.plan .btn {
+  margin-top: 0.75rem;
+}
+
+/* Call-to-action band */
+.cta-band {
+  padding: 3rem 0;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+}
+
+.cta-band h2 {
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+  color: var(--white);
+}
+
+/* 8. Footer ----------------------------------------------------------------- */
+.site-footer {
+  padding: 2.5rem 0;
+  background: var(--navy-deep);
+  color: var(--white);
+  font-size: 1rem;
+}
+
+.site-footer .container {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.site-footer a {
+  color: var(--white);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.footer-brand img {
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0.2rem;
+  border-radius: 0.75rem;
+  background: var(--white);
+}
+
+.footer-privacy {
+  max-width: 30rem;
+  margin-top: 1rem;
+  color: #d5deee;
+}
+
+.footer-email {
+  margin-top: 0.75rem;
+}
+
+.footer-email a,
+.email-line a {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.footer-nav ul {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.footer-nav a {
+  display: inline-block;
+  padding: 0.2rem 0;
+}
+
+.footer-note {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--orange);
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* 9. Larger screens --------------------------------------------------------- */
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 2rem;
+  }
+
+  .grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .site-footer .container {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .footer-note {
+    grid-column: 1 / -1;
+  }
+
+  .step {
+    padding-left: 5.25rem;
+  }
+
+  .step::before {
+    position: absolute;
+    left: 1.25rem;
+    top: 1.4rem;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --section: 5rem;
+  }
+
+  .hero {
+    padding: 4rem 0 5rem;
+  }
+
+  .hero .container {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-header {
+    padding: 4rem 0;
+  }
+}
+
+@media print {
+  .skip-link,
+  .site-nav {
+    display: none;
+  }
+}
+
+/* 10. Join the Pilot: menu button and form ---------------------------------- */
+.site-nav a.nav-cta {
+  margin-left: 0.25rem;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+  background: var(--orange);
+  color: var(--navy-deep);
+  font-weight: 700;
+}
+
+.site-nav a.nav-cta:hover {
+  background: #ff8f26;
+}
+
+.site-nav a.nav-cta[aria-current="page"] {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+}
+
+.form h2,
+.form p {
+  margin: 0;
+}
+
+.form-hint {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.required {
+  color: var(--orange-text);
+}
+
+.field input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid #8a9ab5;
+  border-radius: 0.75rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field input:focus-visible {
+  border-color: var(--navy);
+  border-radius: 0.75rem;
+}
+
+.form .btn {
+  justify-self: start;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.form-privacy,
+.form-back {
+  margin-top: 1.5rem;
+}
+
+/* 11. Common questions (Help and Contact) ----------------------------------- */
+/* Built with <details> and <summary>, so answers open on click or with the
+   Enter and Space keys, without JavaScript. */
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 0.35rem solid var(--orange);
+  border-radius: var(--radius);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--orange-soft);
+  color: var(--navy);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 2rem;
+  text-align: center;
+}
+
+.faq-item[open] summary::after {
+  content: "\2212"; /* minus sign */
+}
+
+.faq-item summary:hover {
+  background: var(--surface);
+}
+
+.faq-item > p {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem;
+  color: var(--ink);
+}
